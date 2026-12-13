@@ -1,0 +1,52 @@
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.5rem;
+}
+
+.skill-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.skill-card__title {
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+/* Keep the grid tidy when the final card would sit alone on its row */
+.skills__grid > :last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skills__grid > :last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
+  .skills__grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .skills__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__grid > :last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}

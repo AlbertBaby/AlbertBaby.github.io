@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Design tokens. Dark neon is the default; [data-theme='light'] overrides it.
+   Colors that are also used on canvas are stored as space-separated RGB triples
+   so they work as rgb(var(--x-rgb) / .2) in CSS and can be parsed in JS.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Brand colors (RGB triples) */
+  --cyan-rgb: 34 229 255;
+  --violet-rgb: 139 92 246;
+  --violet-soft-rgb: 167 139 250;
+  --pink-rgb: 255 79 216;
+
+  --cyan: rgb(var(--cyan-rgb));
+  --violet: rgb(var(--violet-rgb));
+  --violet-soft: rgb(var(--violet-soft-rgb));
+  --pink: rgb(var(--pink-rgb));
+
+  /* Surfaces and text */
+  --bg: #05060f;
+  --bg-2: #0a0d1f;
+  --surface-solid: #0d1022;
+  --text: #eaf0ff;
+  --text-muted: #a3adc8;
+  --text-faint: #99a5c3;
+
+  /* Text-safe accent colors (meet AA on --bg and on glass) */
+  --cyan-text: #22e5ff;
+  --violet-text: #b39cfb;
+  --pink-text: #ff7ae3;
+
+  /* Gradients */
+  --grad-neon: linear-gradient(120deg, var(--cyan), var(--violet-soft), var(--pink));
+  --grad-text: linear-gradient(100deg, #22e5ff 0%, #a78bfa 52%, #ff7ae3 100%);
+  --btn-grad: linear-gradient(120deg, #22e5ff 0%, #a78bfa 100%);
+  --btn-text: #05060f;
+
+  /* Glass */
+  --glass-rgb: 255 255 255;
+  --glass-a1: 0.08;
+  --glass-a2: 0.03;
+  /* Dark scrim under the frosted layer: keeps text AA-readable even where a bright aurora blob sits behind a card */
+  --glass-scrim: rgb(5 6 15 / 0.45);
+  --glass-border: rgb(255 255 255 / 0.12);
+  --glass-highlight: rgb(255 255 255 / 0.18);
+  --glass-shadow: rgb(0 0 0 / 0.55);
+  --glass-blur: 16px;
+
+  /* Glows */
+  --glow-cyan: 0 0 0 1px rgb(var(--cyan-rgb) / 0.35), 0 0 28px rgb(var(--cyan-rgb) / 0.35);
+  --glow-violet: 0 0 0 1px rgb(var(--violet-rgb) / 0.4), 0 0 28px rgb(var(--violet-rgb) / 0.35);
+  --focus: #22e5ff;
+
+  /* Aurora blobs (rgb triple + alpha) */
+  --aurora-1-rgb: var(--cyan-rgb);
+  --aurora-1-a: 0.26;
+  --aurora-2-rgb: var(--violet-rgb);
+  --aurora-2-a: 0.28;
+  --aurora-3-rgb: var(--pink-rgb);
+  --aurora-3-a: 0.16;
+  --grid-line: rgb(255 255 255 / 0.04);
+
+  /* Canvas particles (read by ParticleField.js) */
+  --particle-a: 34 229 255;
+  --particle-b: 167 139 250;
+  --particle-line: 139 92 246;
+
+  /* Shape and rhythm */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --container: 1120px;
+  --nav-h: 56px;
+  --section-pad: clamp(72px, 10vw, 128px);
+
+  /* Type */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Stacking */
+  --z-bg: 0;
+  --z-content: 1;
+  --z-nav: 50;
+  --z-progress: 60;
+  --z-skip: 100;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --cyan-rgb: 6 182 212;
+  --violet-rgb: 124 58 237;
+  --violet-soft-rgb: 124 58 237;
+  --pink-rgb: 219 39 119;
+
+  --bg: #f4f2ff;
+  --bg-2: #ece9ff;
+  --surface-solid: #ffffff;
+  --text: #14122b;
+  --text-muted: #4a4668;
+  --text-faint: #5a567a;
+
+  --cyan-text: #0a6277;
+  --violet-text: #6d28d9;
+  --pink-text: #ad1457;
+
+  --grad-neon: linear-gradient(120deg, var(--cyan), var(--violet), var(--pink));
+  --grad-text: linear-gradient(100deg, #0e7490 0%, #6d28d9 55%, #be185d 100%);
+  --btn-grad: linear-gradient(120deg, #0e7490 0%, #6d28d9 100%);
+  --btn-text: #ffffff;
+
+  --glass-a1: 0.78;
+  --glass-a2: 0.5;
+  --glass-scrim: transparent;
+  --glass-border: rgb(124 58 237 / 0.16);
+  --glass-highlight: rgb(255 255 255 / 0.95);
+  --glass-shadow: rgb(76 29 149 / 0.16);
+  --glass-blur: 18px;
+
+  --glow-cyan: 0 0 0 1px rgb(var(--cyan-rgb) / 0.4), 0 0 24px rgb(var(--cyan-rgb) / 0.3);
+  --glow-violet: 0 0 0 1px rgb(var(--violet-rgb) / 0.4), 0 0 24px rgb(var(--violet-rgb) / 0.25);
+  --focus: #6d28d9;
+
+  --aurora-1-rgb: 103 232 249;
+  --aurora-1-a: 0.38;
+  --aurora-2-rgb: 196 181 253;
+  --aurora-2-a: 0.46;
+  --aurora-3-rgb: 251 207 232;
+  --aurora-3-a: 0.42;
+  --grid-line: rgb(76 29 149 / 0.06);
+
+  --particle-a: 8 145 178;
+  --particle-b: 124 58 237;
+  --particle-line: 124 58 237;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --glass-blur: 10px;
+  }
+
+  [data-theme='light'] {
+    --glass-blur: 10px;
+  }
+}

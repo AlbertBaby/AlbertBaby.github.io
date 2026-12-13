@@ -1,0 +1,28 @@
+.education__list {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+}
+
+.education-card {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+}
+
+.education-card__school {
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+}
+
+.education-card__degree {
+  margin: 0.35rem 0 0.85rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 520px) {
+  .education-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

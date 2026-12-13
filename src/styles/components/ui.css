@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Shared UI: buttons, chips, section header, icon badge, theme toggle, progress
+   ========================================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn--lg {
+  padding: 0.95rem 1.6rem;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn .icon {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn:hover .icon {
+  transform: translateY(1px) scale(1.08);
+}
+
+.btn--primary {
+  background: var(--btn-grad);
+  color: var(--btn-text);
+  box-shadow: 0 10px 34px -10px rgb(var(--cyan-rgb) / 0.7), 0 0 0 1px rgb(255 255 255 / 0.12) inset;
+}
+
+.btn--primary:hover {
+  box-shadow: 0 14px 44px -10px rgb(var(--cyan-rgb) / 0.9), 0 0 0 1px rgb(255 255 255 / 0.2) inset;
+}
+
+.btn--ghost {
+  background: linear-gradient(135deg, rgb(var(--glass-rgb) / var(--glass-a1)), rgb(var(--glass-rgb) / var(--glass-a2)));
+  border-color: var(--glass-border);
+  color: var(--text);
+}
+
+.btn--ghost:hover {
+  border-color: rgb(var(--cyan-rgb) / 0.55);
+}
+
+/* ---------- Chips ---------- */
+.chip {
+  --chip-text: var(--text);
+  --chip-bg: rgb(var(--glass-rgb) / 0.06);
+  --chip-border: var(--glass-border);
+  --chip-glow: rgb(var(--cyan-rgb) / 0.5);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem;
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-pill);
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.chip--sm {
+  padding: 0.22rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px -4px var(--chip-glow);
+}
+
+.chip--cyan {
+  --chip-text: var(--cyan-text);
+  --chip-bg: rgb(var(--cyan-rgb) / 0.1);
+  --chip-border: rgb(var(--cyan-rgb) / 0.32);
+  --chip-glow: rgb(var(--cyan-rgb) / 0.6);
+}
+
+.chip--violet {
+  --chip-text: var(--violet-text);
+  --chip-bg: rgb(var(--violet-rgb) / 0.12);
+  --chip-border: rgb(var(--violet-rgb) / 0.38);
+  --chip-glow: rgb(var(--violet-rgb) / 0.6);
+}
+
+.chip--pink {
+  --chip-text: var(--pink-text);
+  --chip-bg: rgb(var(--pink-rgb) / 0.1);
+  --chip-border: rgb(var(--pink-rgb) / 0.34);
+  --chip-glow: rgb(var(--pink-rgb) / 0.55);
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.live-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan-text);
+}
+
+.live-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ---------- Section header ---------- */
+.section-header {
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.section-header__eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--cyan-text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.section-header__title {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
+.section-header__rule {
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin-top: 1rem;
+  border-radius: 2px;
+  background: var(--grad-neon);
+  box-shadow: 0 0 16px rgb(var(--cyan-rgb) / 0.6);
+}
+
+.section-header__subtitle {
+  max-width: 60ch;
+  margin-top: 1.1rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Icon badge ---------- */
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(var(--cyan-rgb) / 0.35);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgb(var(--cyan-rgb) / 0.18), rgb(var(--violet-rgb) / 0.18));
+  color: var(--cyan-text);
+  box-shadow: 0 0 18px -6px rgb(var(--cyan-rgb) / 0.6);
+}
+
+.icon-badge--lg {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  background: rgb(var(--glass-rgb) / 0.06);
+  color: var(--text);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: rgb(var(--cyan-rgb) / 0.55);
+  box-shadow: var(--glow-cyan);
+}
+
+.theme-toggle .icon {
+  grid-area: 1 / 1;
+  transition: transform 0.45s var(--ease-out), opacity 0.3s ease;
+}
+
+.theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+[data-theme='light'] .theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+[data-theme='light'] .theme-toggle__moon {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Scroll progress ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-progress);
+  height: 3px;
+  pointer-events: none;
+}
+
+.scroll-progress__bar {
+  height: 100%;
+  background: var(--grad-neon);
+  box-shadow: 0 0 12px rgb(var(--cyan-rgb) / 0.8);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Misc ---------- */
+.countup {
+  font-variant-numeric: tabular-nums;
+}
